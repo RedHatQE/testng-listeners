@@ -13,7 +13,7 @@ public class TestNgPriorityInterceptor implements IMethodInterceptor {
 		Comparator<IMethodInstance> comparator = new Comparator<IMethodInstance>() {
 
 			private int getPriority(IMethodInstance mi) { 
-				int result = 0; Method method = mi.getMethod().getMethod(); 
+			    int result = 0; Method method = mi.getMethod().getConstructorOrMethod().getMethod(); 
 				TestNgPriority a1 = method.getAnnotation(TestNgPriority.class); 
 				//System.out.println("I entered method interceptor");
 

@@ -85,7 +85,7 @@ public class TestNGListener implements IResultListener, ISuiteListener {
 		log.log(r);
 				
 		// embed an entry in the log to the corresponding Nitrate test case
-		Method	method = result.getMethod().getMethod();
+		Method	method = result.getMethod().getConstructorOrMethod().getMethod();
 		Annotation[] annotations = method.getAnnotations();
 		for(Annotation annotation : annotations){
 		    if(annotation instanceof ImplementsNitrateTest){
