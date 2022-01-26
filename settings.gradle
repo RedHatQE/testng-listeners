@@ -8,4 +8,4 @@
  * This project uses @Incubating APIs which are subject to change.
  */
 
-rootProject.name = 'com.redhat.qe.auto.testng'
+rootProject.name = 'testng-listeners'
