@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'com.redhat.qe'
-version = '1.0.5'
+version = '1.0.7'
 
 repositories {
     // Use Maven Central for resolving dependencies.
@@ -25,7 +25,7 @@ publishing {
     repositories {
 	maven {
 	    name = "clojars"
-	    // the whole url looks like this: https://clojars.org/repo/com/redhat/qe/testng-listeners/1.0.6/
+	    // the whole url looks like this: https://clojars.org/repo/com/redhat/qe/testng-listeners/1.0.7/
 	    url = "https://repo.clojars.org/"
 	    credentials {
 		username = System.env['CLOJARS_USERNAME']
@@ -43,7 +43,13 @@ dependencies {
     implementation "com.redhat.qe:jul.test.records:1.0.1"
     implementation "com.redhat.qe:comparisons:1.0.0"
     implementation "com.redhat.qe:assertions:1.0.2"
-    implementation "com.redhat.qe:tcms-testng:1.0.1"
+    // TestTests (a demo class shipped in the jar) extends TestScript from
+    // logging-testscript; tcms-testng used to pull that in transitively
+    // before the tcms decoupling (CCT-3262). compileOnly because no class
+    // in this library calls into TestScript — only TestTests.class
+    // resolves it as its superclass at class-load time. Consumers that
+    // actually run TestTests must declare logging-testscript themselves.
+    compileOnly "com.redhat.qe:logging-testscript:1.0.2"
     implementation "com.redhat.qe:extended-selenium:1.0.3"
     implementation "org.testng:testng:7.5"
     //deployerJars "org.apache.maven.wagon:wagon-ssh:2.2"
